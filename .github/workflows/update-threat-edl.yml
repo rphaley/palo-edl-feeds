@@ -3,6 +3,9 @@ name: Update Palo Threat EDL
 on:
   schedule:
     - cron: "30 4 * * *"
+  push:
+    paths:
+      - 'waf/**'
   workflow_dispatch:
 
 permissions:
