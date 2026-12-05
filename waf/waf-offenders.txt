@@ -1,7 +1,7 @@
 # Coraza WAF offenders from the DePaul cyber range edge proxy
 # Source: requests blocked by OWASP CRS at the reverse proxy
 # Window: 14 days rolling, best effort (bounded by log retention)
-# Updated: 2026-12-05 21:07:09 UTC
+# Updated: 2026-12-05 22:07:09 UTC
 100.24.113.115
 103.156.114.79
 103.168.147.235
@@ -56,6 +56,7 @@
 195.63.22.28
 200.13.207.185
 20.102.103.114
+20.112.239.225
 20.151.218.216
 20.171.2.193
 20.199.187.7
@@ -78,7 +79,6 @@
 38.56.219.157
 40.80.80.89
 43.173.19.52
-44.198.51.66
 44.200.131.211
 45.130.203.156
 45.130.203.179
