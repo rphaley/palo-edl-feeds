@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: palo-edl-feeds-write
+  cancel-in-progress: false
+
 jobs:
   update-readme:
     runs-on: ubuntu-latest
@@ -16,6 +20,9 @@ jobs:
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Recompute README from waf-offenders.txt
         shell: bash
@@ -55,7 +62,7 @@ jobs:
             echo "| Source | Requests blocked at the edge reverse proxy |"
             echo "| Window | ${WINDOW_LINE:-unknown} |"
             echo "| Push cadence | Hourly, by the edge proxy directly |"
-            echo "| Consumed by | [Combined Threat IPs](../threat/) feed, daily at 04:30 UTC |"
+            echo "| Consumed by | [Combined Threat IPs](../threat/) feed, on each push plus daily at 04:30 UTC |"
             echo "| Current entries | ${ENTRY_COUNT} |"
             echo "| Proxy last updated | ${PROXY_UPDATED:-unknown} |"
             echo "| README last computed | $(date -u '+%Y-%m-%d %H:%M:%S') UTC |"
@@ -79,7 +86,19 @@ jobs:
 
           if git diff --cached --quiet; then
             echo "No changes to commit."
-          else
-            git commit -m "Update WAF offenders README"
-            git push
+            exit 0
           fi
+
+          git commit -m "Update WAF offenders README"
+
+          n=0
+          until git push; do
+            n=$((n+1))
+            if [ "$n" -ge 5 ]; then
+              echo "::error::push failed after $n attempts"
+              exit 1
+            fi
+            sleep $((n * 5))
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+          done
