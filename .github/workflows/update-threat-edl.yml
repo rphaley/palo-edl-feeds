@@ -11,6 +11,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: palo-edl-feeds-write
+  cancel-in-progress: false
+
 jobs:
   update-threat-edl:
     runs-on: ubuntu-latest
@@ -18,6 +22,9 @@ jobs:
     steps:
       - name: Check out repo
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Build deduped threat feed EDL
         shell: bash
@@ -231,11 +238,23 @@ jobs:
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
 
-          git add threat/ waf/
+          git add threat/
 
           if git diff --cached --quiet; then
             echo "No changes to commit."
-          else
-            git commit -m "Update threat feed EDL"
-            git push
+            exit 0
           fi
+
+          git commit -m "Update threat feed EDL"
+
+          n=0
+          until git push; do
+            n=$((n+1))
+            if [ "$n" -ge 5 ]; then
+              echo "::error::push failed after $n attempts"
+              exit 1
+            fi
+            sleep $((n * 5))
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; exit 1; }
+          done
