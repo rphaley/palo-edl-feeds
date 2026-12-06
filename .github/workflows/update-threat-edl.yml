@@ -26,6 +26,17 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      # Holds the last good AbuseIPDB list so push-triggered runs (hourly WAF
+      # pushes) and failed fetches do not need the API. Keys are immutable, so
+      # each run saves under a new key and restores the newest prior one.
+      - name: Restore AbuseIPDB cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/abuseipdb.txt
+          key: abuseipdb-${{ github.run_id }}
+          restore-keys: |
+            abuseipdb-
+
       - name: Build deduped threat feed EDL
         shell: bash
         env:
@@ -139,26 +150,41 @@ jobs:
 
           # Authenticated source: AbuseIPDB blacklist (needs API key header, so it
           # cannot live in the SOURCES array). Skipped cleanly if the secret is unset.
+          # Free tier allows 5 blacklist calls per UTC day, so only schedule and
+          # manual runs call the API. Push-triggered runs (hourly WAF pushes) and
+          # failed fetches reuse the last good list from the Actions cache.
           # confidenceMinimum is a subscriber feature; on a free key it degrades to
           # the default of 100 without error. Free tier caps the list at 10,000.
+          ABUSE_CACHE=".cache/abuseipdb.txt"
+          mkdir -p .cache
           ABUSE_COUNT=0
           if [ -n "${ABUSEIPDB_API_KEY:-}" ]; then
-            echo "Fetching abuseipdb from api.abuseipdb.com..."
-            abuse_tmp="$(mktemp)"
-            abuse_code=$(curl -sSL --max-time 120 \
-              -G "https://api.abuseipdb.com/api/v2/blacklist" \
-              -d confidenceMinimum=90 -d limit=10000 -d ipVersion=4 -d plaintext \
-              -H "Key: ${ABUSEIPDB_API_KEY}" \
-              -H "Accept: text/plain" \
-              -w '%{http_code}' -o "$abuse_tmp" 2>/dev/null) || abuse_code="curl_fail"
-            echo "  http=${abuse_code} bytes=$(wc -c < "$abuse_tmp")"
-            if [ "$abuse_code" = "200" ]; then
-              parse_bare "$abuse_tmp" > "${abuse_tmp}.clean"
-              ABUSE_COUNT=$(wc -l < "${abuse_tmp}.clean")
-              cat "${abuse_tmp}.clean" >> "$COMBINED"
+            if [ "${GITHUB_EVENT_NAME:-}" != "push" ]; then
+              echo "Fetching abuseipdb from api.abuseipdb.com..."
+              abuse_tmp="$(mktemp)"
+              abuse_code=$(curl -sSL --max-time 120 \
+                -G "https://api.abuseipdb.com/api/v2/blacklist" \
+                -d confidenceMinimum=90 -d limit=10000 -d ipVersion=4 -d plaintext \
+                -H "Key: ${ABUSEIPDB_API_KEY}" \
+                -H "Accept: text/plain" \
+                -w '%{http_code}' -o "$abuse_tmp" 2>/dev/null) || abuse_code="curl_fail"
+              echo "  http=${abuse_code} bytes=$(wc -c < "$abuse_tmp")"
+              if [ "$abuse_code" = "200" ]; then
+                parse_bare "$abuse_tmp" > "${abuse_tmp}.clean"
+                if [ -s "${abuse_tmp}.clean" ]; then
+                  cp "${abuse_tmp}.clean" "$ABUSE_CACHE"
+                fi
+              else
+                echo "::warning::AbuseIPDB fetch failed (http=${abuse_code}), falling back to cache"
+              fi
+            else
+              echo "  push event, reusing cached abuseipdb list"
+            fi
+            if [ -s "$ABUSE_CACHE" ]; then
+              ABUSE_COUNT=$(wc -l < "$ABUSE_CACHE")
+              cat "$ABUSE_CACHE" >> "$COMBINED"
               echo "  -> abuseipdb: $ABUSE_COUNT entries"
             else
-              echo "::warning::AbuseIPDB fetch failed (http=${abuse_code}), skipping"
               ABUSE_COUNT="FAIL"
             fi
           else
@@ -166,6 +192,13 @@ jobs:
           fi
           ABUSE_NUM=0
           if [ "$ABUSE_COUNT" != "FAIL" ]; then ABUSE_NUM=$ABUSE_COUNT; fi
+
+          # Key is set but there is no fresh or cached list: keep the previous
+          # feed rather than publishing one without AbuseIPDB entries.
+          if [ "$ABUSE_COUNT" = "FAIL" ]; then
+            echo "::error::AbuseIPDB unavailable and no cache, keeping previous feed"
+            exit 1
+          fi
 
           OUT_FILE="threat/combined-threat-ips.txt"
 
@@ -227,7 +260,7 @@ jobs:
 
           # Warn if we're still close to the PA-440 IP EDL cap
           if [ "$FINAL_COUNT" -gt 45000 ]; then
-            echo "::warning::Combined EDL has ${FINAL_COUNT} entries — approaching the 50k PA-440 cap"
+            echo "::warning::Combined EDL has ${FINAL_COUNT} entries, approaching the 50k PA-440 cap"
           fi
 
       - name: Commit updated threat EDL
