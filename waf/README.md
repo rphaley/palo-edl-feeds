@@ -14,9 +14,9 @@ Plain text, one IPv4 address per line, preceded by a `#`-prefixed header block g
 | Window | 14 days rolling, best effort (bounded by log retention) |
 | Push cadence | Hourly, by the edge proxy directly |
 | Consumed by | [Combined Threat IPs](../threat/) feed, on each push plus daily at 04:30 UTC |
-| Current entries | 96 |
-| Proxy last updated | 2026-12-06 16:07:08 UTC |
-| README last computed | 2026-12-06 16:07:32 UTC |
+| Current entries | 97 |
+| Proxy last updated | 2026-12-06 17:07:09 UTC |
+| README last computed | 2026-12-06 17:07:19 UTC |
 
 ## Notes
 
