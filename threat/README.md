@@ -14,12 +14,12 @@ Combined and deduplicated threat IP feeds from multiple sources. Adjacent CIDRs 
 | dshield_block | 20 | `https://isc.sans.edu/block.txt` |
 | binary_defense | 860 | `https://www.binarydefense.com/banlist.txt` |
 | abuseipdb (API key) | 10000 | `https://api.abuseipdb.com/api/v2/blacklist` |
-| waf_offenders (local) | 92 | `waf/waf-offenders.txt` |
+| waf_offenders (local) | 94 | `waf/waf-offenders.txt` |
 
 ## Output
 
 - **Combined EDL URL:** `https://raw.githubusercontent.com/rphaley/palo-edl-feeds/main/threat/combined-threat-ips.txt`
-- **Final entry count:** 31069
-- **Raw total (sum of all sources):** 52404
-- **Slots saved vs. running them separately:** 21335
-- **Last updated UTC:** 2026-12-06 14:07:28
+- **Final entry count:** 31102
+- **Raw total (sum of all sources):** 52406
+- **Slots saved vs. running them separately:** 21304
+- **Last updated UTC:** 2026-12-06 15:07:20
