@@ -9,7 +9,7 @@ Combined and deduplicated threat IP feeds from multiple sources. Adjacent CIDRs 
 | emerging_threats | 1781 | `https://rules.emergingthreats.net/fwrules/emerging-Block-IPs.txt` |
 | emerging_threats_compromised | 1264 | `https://rules.emergingthreats.net/blockrules/compromised-ips.txt` |
 | cins_score | 15000 | `https://cinsscore.com/list/ci-badguys.txt` |
-| blocklist_de | 23627 | `https://opendbl.net/lists/blocklistde-all.list` |
+| blocklist_de | 23629 | `https://opendbl.net/lists/blocklistde-all.list` |
 | spamhaus_drop | 1757 | `https://www.spamhaus.org/drop/drop.txt` |
 | dshield_block | 20 | `https://isc.sans.edu/block.txt` |
 | binary_defense | 826 | `https://www.binarydefense.com/banlist.txt` |
@@ -19,7 +19,7 @@ Combined and deduplicated threat IP feeds from multiple sources. Adjacent CIDRs 
 ## Output
 
 - **Combined EDL URL:** `https://raw.githubusercontent.com/rphaley/palo-edl-feeds/main/threat/combined-threat-ips.txt`
-- **Final entry count:** 32201
-- **Raw total (sum of all sources):** 54377
-- **Slots saved vs. running them separately:** 22176
-- **Last updated UTC:** 2026-12-08 01:07:19
+- **Final entry count:** 31776
+- **Raw total (sum of all sources):** 54379
+- **Slots saved vs. running them separately:** 22603
+- **Last updated UTC:** 2026-12-08 02:07:29
