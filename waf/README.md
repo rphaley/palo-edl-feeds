@@ -15,8 +15,8 @@ Plain text, one IPv4 address per line, preceded by a `#`-prefixed header block g
 | Push cadence | Hourly, by the edge proxy directly |
 | Consumed by | [Combined Threat IPs](../threat/) feed, on each push plus daily at 04:30 UTC |
 | Current entries | 105 |
-| Proxy last updated | 2026-12-08 17:07:08 UTC |
-| README last computed | 2026-12-08 17:07:33 UTC |
+| Proxy last updated | 2026-12-08 18:07:08 UTC |
+| README last computed | 2026-12-08 18:08:23 UTC |
 
 ## Notes
 
