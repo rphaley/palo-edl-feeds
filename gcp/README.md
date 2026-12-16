@@ -6,11 +6,11 @@ Auto-generated from Google's published [Google Cloud IP ranges](https://www.gsta
 
 | Source | Raw | Aggregated | EDL URL |
 | ------ | --- | ---------- | ------- |
-| gstatic cloud.json | 1163 | 496 | `https://raw.githubusercontent.com/rphaley/palo-edl-feeds/main/gcp/gcp-ranges.txt` |
+| gstatic cloud.json | 1169 | 501 | `https://raw.githubusercontent.com/rphaley/palo-edl-feeds/main/gcp/gcp-ranges.txt` |
 
 ## Stats
 
-- **Last updated UTC:** 2026-12-15 05:31:41
-- **Google syncToken:** 1797300380018
-- **Total prefixes (raw):** 1163
-- **Total prefixes (aggregated):** 496
+- **Last updated UTC:** 2026-12-16 03:52:15
+- **Google syncToken:** 1797386845267
+- **Total prefixes (raw):** 1169
+- **Total prefixes (aggregated):** 501
