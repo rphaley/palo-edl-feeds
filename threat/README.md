@@ -6,20 +6,20 @@ Combined and deduplicated threat IP feeds from multiple sources. Adjacent CIDRs 
 
 | Source | Raw Count | URL |
 | ------ | --------- | --- |
-| emerging_threats | 1777 | `https://rules.emergingthreats.net/fwrules/emerging-Block-IPs.txt` |
-| emerging_threats_compromised | 1787 | `https://rules.emergingthreats.net/blockrules/compromised-ips.txt` |
+| emerging_threats | 1774 | `https://rules.emergingthreats.net/fwrules/emerging-Block-IPs.txt` |
+| emerging_threats_compromised | 1785 | `https://rules.emergingthreats.net/blockrules/compromised-ips.txt` |
 | cins_score | 15000 | `https://cinsscore.com/list/ci-badguys.txt` |
-| blocklist_de | 24920 | `https://opendbl.net/lists/blocklistde-all.list` |
+| blocklist_de | 24923 | `https://opendbl.net/lists/blocklistde-all.list` |
 | spamhaus_drop | 1751 | `https://www.spamhaus.org/drop/drop.txt` |
 | dshield_block | 20 | `https://isc.sans.edu/block.txt` |
 | binary_defense | 1105 | `https://www.binarydefense.com/banlist.txt` |
 | abuseipdb (API key) | 10000 | `https://api.abuseipdb.com/api/v2/blacklist` |
-| waf_offenders (local) | 110 | `waf/waf-offenders.txt` |
+| waf_offenders (local) | 112 | `waf/waf-offenders.txt` |
 
 ## Output
 
 - **Combined EDL URL:** `https://raw.githubusercontent.com/rphaley/palo-edl-feeds/main/threat/combined-threat-ips.txt`
-- **Final entry count:** 35061
+- **Final entry count:** 35371
 - **Raw total (sum of all sources):** 56470
-- **Slots saved vs. running them separately:** 21409
-- **Last updated UTC:** 2026-12-16 22:07:34
+- **Slots saved vs. running them separately:** 21099
+- **Last updated UTC:** 2026-12-16 23:07:35
