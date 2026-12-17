@@ -22,4 +22,4 @@ Combined and deduplicated threat IP feeds from multiple sources. Adjacent CIDRs 
 - **Final entry count:** 36432
 - **Raw total (sum of all sources):** 58796
 - **Slots saved vs. running them separately:** 22364
-- **Last updated UTC:** 2026-12-17 11:06:58
+- **Last updated UTC:** 2026-12-17 11:07:24
