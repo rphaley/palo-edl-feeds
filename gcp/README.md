@@ -10,7 +10,7 @@ Auto-generated from Google's published [Google Cloud IP ranges](https://www.gsta
 
 ## Stats
 
-- **Last updated UTC:** 2026-12-20 14:44:27
-- **Google syncToken:** 1797776040286
+- **Last updated UTC:** 2026-12-22 16:04:20
+- **Google syncToken:** 1797948295745
 - **Total prefixes (raw):** 1169
 - **Total prefixes (aggregated):** 501
