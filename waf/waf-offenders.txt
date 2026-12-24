@@ -1,7 +1,7 @@
 # WAF offenders from the edge proxy
 # Source: requests blocked at the reverse proxy
 # Window: 14 days rolling, best effort (bounded by log retention)
-# Updated: 2026-12-24 13:07:02 UTC
+# Updated: 2026-12-24 14:07:02 UTC
 100.48.3.18
 103.160.185.70
 103.90.224.140
@@ -61,7 +61,6 @@
 206.223.162.3
 213.174.235.113
 31.56.195.46
-34.229.45.52
 34.34.225.222
 34.34.226.37
 34.34.233.149
