@@ -9,17 +9,17 @@ Combined and deduplicated threat IP feeds from multiple sources. Adjacent CIDRs 
 | emerging_threats | 1791 | `https://rules.emergingthreats.net/fwrules/emerging-Block-IPs.txt` |
 | emerging_threats_compromised | 1884 | `https://rules.emergingthreats.net/blockrules/compromised-ips.txt` |
 | cins_score | 15000 | `https://cinsscore.com/list/ci-badguys.txt` |
-| blocklist_de | 26295 | `https://opendbl.net/lists/blocklistde-all.list` |
+| blocklist_de | 26317 | `https://opendbl.net/lists/blocklistde-all.list` |
 | spamhaus_drop | 1767 | `https://www.spamhaus.org/drop/drop.txt` |
 | dshield_block | 20 | `https://isc.sans.edu/block.txt` |
 | binary_defense | 4097 | `https://www.binarydefense.com/banlist.txt` |
 | abuseipdb (API key) | 10000 | `https://api.abuseipdb.com/api/v2/blacklist` |
-| waf_offenders (local) | 92 | `waf/waf-offenders.txt` |
+| waf_offenders (local) | 90 | `waf/waf-offenders.txt` |
 
 ## Output
 
 - **Combined EDL URL:** `https://raw.githubusercontent.com/rphaley/palo-edl-feeds/main/threat/combined-threat-ips.txt`
-- **Final entry count:** 37273
-- **Raw total (sum of all sources):** 60946
-- **Slots saved vs. running them separately:** 23673
-- **Last updated UTC:** 2026-12-25 22:07:18
+- **Final entry count:** 37260
+- **Raw total (sum of all sources):** 60966
+- **Slots saved vs. running them separately:** 23706
+- **Last updated UTC:** 2026-12-25 23:07:25
