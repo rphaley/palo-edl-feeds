@@ -6,7 +6,7 @@ Use as a Palo Alto Domain-type External Dynamic List to block or alert on RMM to
 
 ## Stats
 
-- **Last updated UTC:** 2027-01-01 17:09:07
+- **Last updated UTC:** 2027-01-02 15:59:22
 - **Domain count:** 465
 
 ## EDL URL
