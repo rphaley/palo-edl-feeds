@@ -19,7 +19,7 @@ Combined and deduplicated threat IP feeds from multiple sources. Adjacent CIDRs 
 ## Output
 
 - **Combined EDL URL:** `https://raw.githubusercontent.com/rphaley/palo-edl-feeds/main/threat/combined-threat-ips.txt`
-- **Final entry count:** 33596
+- **Final entry count:** 33623
 - **Raw total (sum of all sources):** 54805
-- **Slots saved vs. running them separately:** 21209
-- **Last updated UTC:** 2027-01-02 08:07:36
+- **Slots saved vs. running them separately:** 21182
+- **Last updated UTC:** 2027-01-02 09:07:28
